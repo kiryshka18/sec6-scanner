@@ -1,0 +1,33 @@
+{
+  "rules": [
+    {
+      "id": "SEC6-001",
+      "vulnerable": "strcpy",
+      "severity": "high",
+      "cwe": "CWE-120",
+      "safe_alternative": "strcpy_s",
+      "message": "Использование strcpy без контроля размера буфера"
+    },
+    {
+      "id": "SEC6-002",
+      "vulnerable": "sprintf",
+      "severity": "high",
+      "cwe": "CWE-120",
+      "safe_alternative": "snprintf",
+      "message": "Форматный вывод без ограничения длины"
+    },
+    {
+      "id": "SEC6-003",
+      "vulnerable": "gets",
+      "severity": "critical",
+      "cwe": "CWE-242",
+      "safe_alternative": "fgets",
+      "message": "gets полностью запрещена (удалена из C11)"
+    }
+  ],
+  "safer_functions": [
+    "strcpy_s",
+    "snprintf",
+    "fgets"
+  ]
+}
