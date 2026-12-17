@@ -7,12 +7,6 @@ static bool matchesExclude(const fs::path& p, const std::string& excl) {
     std::string pathStr = p.generic_string();
     std::string normExcl = fs::path(excl).generic_string();
     if (normExcl.empty()) return false;
-    if (normExcl.back() == '/') {
-        return pathStr.find(normExcl) != std::string::npos;
-    }
-    for (const auto& part : p) {
-        if (part.string() == normExcl) return true;
-    }
     return pathStr.find(normExcl) != std::string::npos;
 }
 
